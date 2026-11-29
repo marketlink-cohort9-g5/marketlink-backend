@@ -2,7 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
-
+const categoryRoutes = require ('./routes/categoryRoutes')
 const app = express();
 
 // Middleware
@@ -27,4 +27,15 @@ app.get("/api/v1/health", (req, res) => {
   });
 });
 
+  // CATEGORY ROUTE
+   app.use('/api/categories',categoryRoutes);
+    // PRODUCTS ROUTE
+   const productRoutes = require('./routes/productRoutes');
+app.use('/api/products', productRoutes);
+  // STORE INVENTORY ROUTES
+const inventoryRoutes = require('./routes/inventoryRoutes');
+app.use('/api/inventory', inventoryRoutes);
+  // SEARCH ROUTE
+const searchRoutes = require('./routes/searchRoutes');
+app.use('/api/search', searchRoutes);
 module.exports = app;
