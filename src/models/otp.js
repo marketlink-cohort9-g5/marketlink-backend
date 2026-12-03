@@ -47,4 +47,4 @@ otpSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 //To Prevent duplicate OTP records for the same pupose
 otpSchema.index({ identifier: 1, channel: 1, purpose: 1 }, { unique: true });
 
-module.exports = mongoose.model("otp", otpSchema);
+module.exports = mongoose.model("Otp", otpSchema);

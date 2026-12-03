@@ -2,10 +2,12 @@ const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema(
   {
-    fullname: {
+    fullName: {
       type: String,
       trim: true,
+      minlength: 2,
       maxlength: 100,
+      required: true,
     },
     email: {
       type: String,

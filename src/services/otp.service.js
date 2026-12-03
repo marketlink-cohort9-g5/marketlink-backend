@@ -1,4 +1,4 @@
-const Otp = require("../models/Otp");
+const Otp = require("../models/otp");
 
 const { generateOtp, hashOtp, compareOtp } = require("../utils/otp");
 
